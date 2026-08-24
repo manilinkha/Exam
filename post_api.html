@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Posts API</title>
+</head>
+<body>
+    <h1>Posts</h1>
+    <p id="loading">Please wait, loading data...</p>
+    <p id="error"></p>
+    <ol id="postsList"></ol>
+
+    <script>
+        const loading = document.getElementById("loading");
+        const error = document.getElementById("error");
+        const postsList = document.getElementById("postsList");
+        fetch("https://jsonplaceholder.typicode.com/posts")
+        .then(response => {
+        if (!response.ok) {
+        throw new Error("Failed to load data");
+        }
+        return response.json();
+        })
+        .then(posts => {
+        loading.style.display = "none";
+        posts.forEach(post => {
+        const li = document.createElement("li");
+        li.innerHTML = `
+        <h3>${post.title}</h3>
+        <p>${post.body}</p>
+        `;
+        postsList.appendChild(li);
+        });
+        })
+        .catch(() => {
+        loading.style.display = "none";
+        error.textContent = "Failed to load data";
+        });
+    </script>
+
+</body>
+</html>

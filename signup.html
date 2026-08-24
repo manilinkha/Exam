@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signup Simulation</title>
+</head>
+<body>
+<button id="signupButton">Sign Up</button>
+ <p id="message"></p>
+ <script>
+    const button = document.getElementById("signupButton");
+    const message = document.getElementById("message");
+    function createAccount() {
+    return new Promise((resolve) => {
+    setTimeout(() => {
+    resolve();
+    }, 2000);
+});
+}
+button.addEventListener("click", () => {
+button.disabled = true;
+message.textContent = "Creating account...";
+createAccount()
+.then(() => {
+message.textContent = "Account created successfully!";
+});
+});
+</script>
+</body>
+</html>
